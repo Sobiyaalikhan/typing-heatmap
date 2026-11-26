@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeSpeed & Key Heatmap</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CodeSpeed & Key Heatmap</h1>
+      <div class="controls">
+        <select id="mode-select" aria-label="Text Mode">
+          <option value="code" selected>Code Snippets</option>
+          <option value="normal">Normal Text</option>
+          <option value="custom">Custom Text</option>
+        </select>
+        <select id="lang-select" aria-label="Code Language">
+          <option value="javascript">JavaScript</option>
+          <option value="python">Python</option>
+          <option value="cpp">C++</option>
+        </select>
+        <button id="new-text-btn">New Text</button>
+        <button id="weak-keys-btn" title="Generate practice drill from slowest/error keys">Practice Weak Keys</button>
+        <button id="ai-drill-btn" title="Generate coding drill targeting weak syntax">AI Code Drill</button>
+        <button id="reset-btn">Reset</button>
+      </div>
+    </header>
+
+    <div id="custom-box" class="custom-box hidden">
+      <textarea id="custom-input" rows="2" placeholder="Paste or type custom text or code here..."></textarea>
+      <button id="apply-custom-btn">Use Text</button>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="label">WPM</span>
+        <span id="wpm">0</span>
+      </div>
+      <div class="stat">
+        <span class="label">Best WPM</span>
+        <span id="best-wpm">0</span>
+      </div>
+      <div class="stat">
+        <span class="label">Accuracy</span>
+        <span id="accuracy">100%</span>
+      </div>
+      <div class="stat">
+        <span class="label">Time</span>
+        <span id="timer">0s</span>
+      </div>
+    </div>
+
+    <div class="syntax-bar">
+      <span>Letters Acc: <strong id="acc-letters">100%</strong></span>
+      <span>Symbols Acc: <strong id="acc-symbols">100%</strong></span>
+      <span>Operators Acc: <strong id="acc-ops">100%</strong></span>
+      <span id="ai-alert" class="ai-alert">AI Coach: Ready</span>
+    </div>
+
+    <div id="text-display" class="text-display" tabindex="0"></div>
+    <p id="status-msg" class="status-msg">Start typing to begin the test...</p>
+
+    <div class="keyboard-section">
+      <div class="keyboard" id="keyboard">
+        <div class="key-row">
+          <div class="key" data-key="q">Q</div>
+          <div class="key" data-key="w">W</div>
+          <div class="key" data-key="e">E</div>
+          <div class="key" data-key="r">R</div>
+          <div class="key" data-key="t">T</div>
+          <div class="key" data-key="y">Y</div>
+          <div class="key" data-key="u">U</div>
+          <div class="key" data-key="i">I</div>
+          <div class="key" data-key="o">O</div>
+          <div class="key" data-key="p">P</div>
+        </div>
+        <div class="key-row">
+          <div class="key" data-key="a">A</div>
+          <div class="key" data-key="s">S</div>
+          <div class="key" data-key="d">D</div>
+          <div class="key" data-key="f">F</div>
+          <div class="key" data-key="g">G</div>
+          <div class="key" data-key="h">H</div>
+          <div class="key" data-key="j">J</div>
+          <div class="key" data-key="k">K</div>
+          <div class="key" data-key="l">L</div>
+        </div>
+        <div class="key-row">
+          <div class="key" data-key="z">Z</div>
+          <div class="key" data-key="x">X</div>
+          <div class="key" data-key="c">C</div>
+          <div class="key" data-key="v">V</div>
+          <div class="key" data-key="b">B</div>
+          <div class="key" data-key="n">N</div>
+          <div class="key" data-key="m">M</div>
+          <div class="key" data-key=",">,</div>
+          <div class="key" data-key=".">.</div>
+          <div class="key" data-key=";">;</div>
+        </div>
+        <div class="key-row">
+          <div class="key space-key" data-key=" ">SPACE</div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span>Fast / Accurate</span>
+        <div class="legend-boxes">
+          <span class="box heat-1"></span>
+          <span class="box heat-2"></span>
+          <span class="box heat-3"></span>
+          <span class="box heat-4"></span>
+        </div>
+        <span>Slow / Error-Prone</span>
+      </div>
+    </div>
+
+    <div class="history-section">
+      <h2>Recent Runs</h2>
+      <ul id="history-list" class="history-list"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
